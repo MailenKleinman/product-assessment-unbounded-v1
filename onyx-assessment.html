@@ -1,0 +1,1413 @@
+<title>Campus Unbounded Replacement, Product &amp; Engineering Assessment</title>
+<style>
+  :root {
+    --bg: #f3f2f8;
+    --panel: #ffffff;
+    --panel-2: #faf9fd;
+    --ink: #171522;
+    --ink-soft: #322d43;
+    --muted: #5d5770;
+    --faint: #8a839c;
+    --line: #e5e2ee;
+    --line-strong: #d6d1e3;
+    --accent: #6f52dd;
+    --accent-strong: #573bc0;
+    --accent-wash: #efeafc;
+    --go: #1f8a5b;
+    --go-wash: #e4f4ec;
+    --warn: #a86a12;
+    --warn-wash: #f6edda;
+    --flow: #0c8794;
+    --flow-wash: #dcf1f3;
+    --stop: #c0405a;
+    --stop-wash: #f8e5ea;
+    --shadow: 0 1px 2px rgba(23, 21, 34, .04), 0 8px 26px rgba(23, 21, 34, .06);
+    --serif: ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --maxw: 1040px;
+    --prose: 70ch;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #131019;
+      --panel: #1c1927;
+      --panel-2: #211d2e;
+      --ink: #ece9f6;
+      --ink-soft: #d3cee2;
+      --muted: #a49dba;
+      --faint: #7b7392;
+      --line: #2b2739;
+      --line-strong: #383247;
+      --accent: #a78cf5;
+      --accent-strong: #b9a4f8;
+      --accent-wash: #241d3a;
+      --go: #45c78e;
+      --go-wash: #16281f;
+      --warn: #e0a944;
+      --warn-wash: #2c2313;
+      --flow: #3bbecb;
+      --flow-wash: #10272a;
+      --stop: #ec7d92;
+      --stop-wash: #2c1720;
+      --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 10px 30px rgba(0, 0, 0, .35);
+    }
+  }
+
+  :root[data-theme="light"] {
+    --bg: #f3f2f8;
+    --panel: #ffffff;
+    --panel-2: #faf9fd;
+    --ink: #171522;
+    --ink-soft: #322d43;
+    --muted: #5d5770;
+    --faint: #8a839c;
+    --line: #e5e2ee;
+    --line-strong: #d6d1e3;
+    --accent: #6f52dd;
+    --accent-strong: #573bc0;
+    --accent-wash: #efeafc;
+    --go: #1f8a5b;
+    --go-wash: #e4f4ec;
+    --warn: #a86a12;
+    --warn-wash: #f6edda;
+    --flow: #0c8794;
+    --flow-wash: #dcf1f3;
+    --stop: #c0405a;
+    --stop-wash: #f8e5ea;
+    --shadow: 0 1px 2px rgba(23, 21, 34, .04), 0 8px 26px rgba(23, 21, 34, .06);
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #131019;
+    --panel: #1c1927;
+    --panel-2: #211d2e;
+    --ink: #ece9f6;
+    --ink-soft: #d3cee2;
+    --muted: #a49dba;
+    --faint: #7b7392;
+    --line: #2b2739;
+    --line-strong: #383247;
+    --accent: #a78cf5;
+    --accent-strong: #b9a4f8;
+    --accent-wash: #241d3a;
+    --go: #45c78e;
+    --go-wash: #16281f;
+    --warn: #e0a944;
+    --warn-wash: #2c2313;
+    --flow: #3bbecb;
+    --flow-wash: #10272a;
+    --stop: #ec7d92;
+    --stop-wash: #2c1720;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 10px 30px rgba(0, 0, 0, .35);
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 18px;
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ---------- Masthead ---------- */
+  .masthead {
+    padding: 58px 0 30px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .eyebrow {
+    font-family: var(--sans);
+    font-size: 12.5px;
+    font-weight: 650;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 18px;
+  }
+
+  h1 {
+    font-family: var(--sans);
+    font-weight: 780;
+    letter-spacing: -.02em;
+    font-size: clamp(29px, 4.6vw, 42px);
+    line-height: 1.08;
+    margin: 0 0 18px;
+    text-wrap: balance;
+    max-width: 22ch;
+    color: var(--ink);
+  }
+
+  .deck {
+    font-size: clamp(17px, 2.2vw, 20px);
+    color: var(--ink-soft);
+    max-width: 62ch;
+    margin: 0 0 28px;
+    line-height: 1.5;
+  }
+
+  .metarow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 28px;
+    font-family: var(--sans);
+    font-size: 13px;
+    color: var(--muted);
+    padding-top: 6px;
+  }
+
+  .metarow b {
+    color: var(--ink-soft);
+    font-weight: 640;
+  }
+
+  /* ---------- Section nav ---------- */
+  nav.toc {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: color-mix(in srgb, var(--bg) 86%, transparent);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 8px;
+  }
+
+  nav.toc ol {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 12px 24px;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 22px;
+    counter-reset: nav;
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 560;
+  }
+
+  nav.toc a {
+    color: var(--muted);
+    text-decoration: none;
+    display: inline-flex;
+    gap: 8px;
+    align-items: baseline;
+    transition: color .2s ease;
+  }
+
+  nav.toc a::before {
+    counter-increment: nav;
+    content: counter(nav, decimal-leading-zero);
+    font-size: 10.5px;
+    color: var(--accent);
+    font-weight: 700;
+    letter-spacing: .04em;
+  }
+
+  nav.toc a:hover {
+    color: var(--ink);
+  }
+
+  /* Active section (set by the scrollspy script), lights up to the theme's
+     highest-contrast ink: near-white in dark mode, near-black in light mode. */
+  nav.toc a.active {
+    color: var(--ink);
+    font-weight: 720;
+  }
+
+  nav.toc a.active::before {
+    color: var(--accent-strong);
+  }
+
+  section {
+    padding: 50px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .sec-head {
+    margin-bottom: 26px;
+  }
+
+  .sec-kicker {
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 680;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: var(--faint);
+    margin: 0 0 10px;
+  }
+
+  h2 {
+    font-family: var(--sans);
+    font-weight: 760;
+    letter-spacing: -.018em;
+    font-size: clamp(23px, 3.2vw, 30px);
+    line-height: 1.12;
+    margin: 0;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+
+  h2+p.lede {
+    font-size: 18px;
+    color: var(--ink-soft);
+    max-width: var(--prose);
+    margin: 15px 0 0;
+  }
+
+  p,
+  li {
+    max-width: var(--prose);
+  }
+
+  p {
+    margin: 0 0 15px;
+  }
+
+  code {
+    font-family: ui-monospace, "Cascadia Code", "SF Mono", Menlo, monospace;
+    font-size: .82em;
+    background: var(--accent-wash);
+    color: var(--accent-strong);
+    padding: 1.5px 6px;
+    border-radius: 5px;
+    border: 1px solid var(--line);
+  }
+
+  strong {
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  .serif-emph {
+    font-style: italic;
+    color: var(--ink-soft);
+  }
+
+  /* ---------- Chips ---------- */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 650;
+    letter-spacing: .01em;
+    padding: 3px 10px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    white-space: nowrap;
+  }
+
+  .chip::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  .chip.go {
+    color: var(--go);
+    background: var(--go-wash);
+    border-color: color-mix(in srgb, var(--go) 28%, transparent);
+  }
+
+  .chip.flow {
+    color: var(--flow);
+    background: var(--flow-wash);
+    border-color: color-mix(in srgb, var(--flow) 30%, transparent);
+  }
+
+  .chip.warn {
+    color: var(--warn);
+    background: var(--warn-wash);
+    border-color: color-mix(in srgb, var(--warn) 30%, transparent);
+  }
+
+  .size {
+    font-family: var(--sans);
+    font-size: 11.5px;
+    font-weight: 720;
+    letter-spacing: .06em;
+    padding: 2px 8px;
+    border-radius: 5px;
+    border: 1px solid var(--line-strong);
+    color: var(--ink-soft);
+    background: var(--panel-2);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  /* ---------- Pillars ---------- */
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-top: 28px;
+  }
+
+  @media (max-width: 720px) {
+    .pillars {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .pillar {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 18px 18px 20px;
+    box-shadow: var(--shadow);
+  }
+
+  .pillar h3 {
+    font-family: var(--sans);
+    font-size: 15px;
+    font-weight: 720;
+    letter-spacing: -.01em;
+    margin: 0 0 8px;
+    color: var(--ink);
+  }
+
+  .pillar p {
+    font-size: 14.5px;
+    line-height: 1.5;
+    color: var(--muted);
+    margin: 0;
+    max-width: none;
+  }
+
+  .pillar .pn {
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .08em;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 10px;
+  }
+
+  /* ---------- Feature blocks ---------- */
+  .feature {
+    padding: 26px 0;
+    border-top: 1px dashed var(--line-strong);
+  }
+
+  .feature:first-of-type {
+    border-top: none;
+    padding-top: 6px;
+  }
+
+  .feature-head {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+
+  .feature-num {
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--accent);
+    letter-spacing: .04em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .feature h3 {
+    font-family: var(--sans);
+    font-weight: 720;
+    font-size: 21px;
+    letter-spacing: -.015em;
+    margin: 0;
+    color: var(--ink);
+  }
+
+  .examples {
+    margin-top: 15px;
+    max-width: var(--prose);
+  }
+
+  .examples .exlabel {
+    font-family: var(--sans);
+    font-size: 10.5px;
+    font-weight: 720;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--faint);
+    margin: 0 0 9px;
+  }
+
+  .examples ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .examples li {
+    font-family: var(--sans);
+    font-size: 14px;
+    font-style: italic;
+    line-height: 1.45;
+    color: var(--ink-soft);
+    padding-left: 14px;
+    border-left: 2px solid color-mix(in srgb, var(--accent) 45%, transparent);
+    max-width: none;
+  }
+
+  /* ---------- Tables ---------- */
+  .tablewrap {
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    background: var(--panel);
+    margin-top: 26px;
+  }
+
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 760px;
+    font-family: var(--sans);
+    font-size: 13.5px;
+  }
+
+  thead th {
+    text-align: left;
+    font-weight: 680;
+    font-size: 11px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--faint);
+    padding: 13px 16px;
+    border-bottom: 1px solid var(--line-strong);
+    background: var(--panel-2);
+    white-space: nowrap;
+  }
+
+  tbody td {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--line);
+    color: var(--ink-soft);
+    vertical-align: top;
+    line-height: 1.45;
+  }
+
+  tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  td.feat {
+    font-weight: 650;
+    color: var(--ink);
+  }
+
+  .tnote {
+    font-family: var(--sans);
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-top: 12px;
+    max-width: var(--prose);
+  }
+
+  /* ---------- Vision idea grid ---------- */
+  .ideas {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin-top: 24px;
+  }
+
+  @media (max-width: 720px) {
+    .ideas {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .idea {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 18px;
+    box-shadow: var(--shadow);
+  }
+
+  .idea h4 {
+    font-family: var(--sans);
+    font-size: 15.5px;
+    font-weight: 700;
+    letter-spacing: -.01em;
+    margin: 0 0 6px;
+    color: var(--ink);
+  }
+
+  .idea p {
+    font-size: 14.5px;
+    line-height: 1.5;
+    color: var(--muted);
+    margin: 0;
+    max-width: none;
+  }
+
+  .idea .reuse {
+    display: inline-block;
+    margin-top: 10px;
+    font-family: var(--sans);
+    font-size: 11.5px;
+    color: var(--go);
+    font-weight: 600;
+  }
+
+  .idea.flag {
+    border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+    background: linear-gradient(180deg, var(--accent-wash), var(--panel));
+  }
+
+  /* ---------- Roadmap ---------- */
+  .road {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-top: 24px;
+  }
+
+  @media (max-width: 860px) {
+    .road {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 520px) {
+    .road {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .phase {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .phase .q {
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 780;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 3px;
+  }
+
+  .phase .theme {
+    font-family: var(--sans);
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 12px;
+    line-height: 1.25;
+  }
+
+  .phase ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .phase li {
+    font-family: var(--sans);
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--ink-soft);
+    padding-left: 15px;
+    position: relative;
+    max-width: none;
+  }
+
+  .phase li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 7px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .callout {
+    border-left: 3px solid var(--accent);
+    background: var(--panel-2);
+    border-radius: 0 10px 10px 0;
+    padding: 18px 22px;
+    margin: 26px 0 0;
+    box-shadow: var(--shadow);
+  }
+
+  .callout .ct {
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 720;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 8px;
+  }
+
+  .callout p {
+    margin: 0;
+    max-width: none;
+    font-size: 16px;
+    color: var(--ink-soft);
+  }
+
+  .callout p+p {
+    margin-top: 10px;
+  }
+
+  .consider {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-top: 26px;
+    box-shadow: var(--shadow);
+  }
+
+  .consider .ct {
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 720;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 10px;
+  }
+
+  .consider p {
+    font-size: 15.5px;
+    color: var(--ink-soft);
+    margin: 0 0 12px;
+    max-width: var(--prose);
+  }
+
+  .consider ul {
+    margin: 0 0 12px;
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    max-width: var(--prose);
+  }
+
+  .consider li {
+    font-family: var(--sans);
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--ink-soft);
+  }
+
+  .consider p:last-child {
+    margin-bottom: 0;
+  }
+
+  .pull {
+    font-family: var(--sans);
+    font-weight: 700;
+    font-size: clamp(19px, 2.6vw, 24px);
+    letter-spacing: -.02em;
+    line-height: 1.3;
+    color: var(--ink);
+    max-width: 30ch;
+    margin: 30px 0 0;
+    text-wrap: balance;
+  }
+
+  .pull .hl {
+    color: var(--accent);
+  }
+
+  footer {
+    padding: 38px 0 70px;
+    color: var(--faint);
+    font-family: var(--sans);
+    font-size: 12.5px;
+  }
+
+  footer p {
+    max-width: none;
+    margin: 0 0 6px;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  /* ---------- Options (Decision) ---------- */
+  .option {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    padding: 22px 22px 10px;
+    margin-top: 18px;
+  }
+
+  .option:first-of-type {
+    margin-top: 26px;
+  }
+
+  .option-head {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .option-num {
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: var(--accent-wash);
+    border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
+    padding: 4px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .option-head h3 {
+    font-family: var(--sans);
+    font-weight: 730;
+    font-size: 19px;
+    letter-spacing: -.015em;
+    margin: 0;
+    color: var(--ink);
+  }
+
+  .option-note {
+    font-family: var(--sans);
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--muted);
+    margin: 14px 0 2px;
+    max-width: var(--prose);
+  }
+
+  .option-body {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+    padding: 18px 0 14px;
+  }
+
+  @media (max-width: 760px) {
+    .option-body {
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+  }
+
+  .assess-label {
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 720;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    margin: 0 0 11px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .assess-label::before {
+    content: "";
+    width: 9px;
+    height: 9px;
+    border-radius: 2px;
+    background: currentColor;
+  }
+
+  .assess.adv .assess-label {
+    color: var(--go);
+  }
+
+  .assess.dis .assess-label {
+    color: var(--stop);
+  }
+
+  .assess.tech .assess-label {
+    color: var(--flow);
+  }
+
+  .assess ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .assess li {
+    font-family: var(--sans);
+    font-size: 13.5px;
+    line-height: 1.45;
+    color: var(--ink-soft);
+    padding-left: 15px;
+    position: relative;
+    max-width: none;
+  }
+
+  .assess li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 8px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--line-strong);
+  }
+
+  .assess.adv li::before {
+    background: color-mix(in srgb, var(--go) 60%, transparent);
+  }
+
+  .assess.dis li::before {
+    background: color-mix(in srgb, var(--stop) 60%, transparent);
+  }
+
+  .assess.tech li::before {
+    background: color-mix(in srgb, var(--flow) 60%, transparent);
+  }
+</style>
+
+<header class="masthead">
+  <div class="wrap">
+    <p class="eyebrow">VENTUM SOFTWARE - Product &amp; Engineering Assessment</p>
+    <h1>Replacing Campus Unbounded: evaluating three approaches</h1>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Sections">
+  <ol>
+    <li><a href="#case">Options</a></li>
+    <li><a href="#analysis">Capability Analysis</a></li>
+    <li><a href="#ai">AI &amp; Professional Learning</a></li>
+    <li><a href="#roadmap">Roadmap</a></li>
+    <li><a href="#time">Time and effort</a></li>
+  </ol>
+</nav>
+
+<main class="wrap">
+
+  <!-- ============ THE DECISION ============ -->
+  <section id="case">
+    <div class="sec-head">
+      <p class="sec-kicker">01 - Options</p>
+      <h2>Three approaches to replacing Campus Unbounded</h2>
+      <p class="lede">Campus Unbounded is nearing end-of-life and will be retired. This section evaluates three
+        approaches
+        to replacing its capabilities. Each is assessed on its advantages and disadvantages, so the options can be
+        compared on equal terms.</p>
+    </div>
+
+    <div class="option">
+      <div class="option-head">
+        <span class="option-num">Option 1</span>
+        <h3>Run Onyx and Canvas as two separate platforms</h3>
+      </div>
+      <p class="option-note">Onyx remains the lesson-creation and GLEAM environment; a commercial LMS such as Canvas is
+        adopted for professional learning, resources and courses. Both systems run in production side by side.</p>
+      <div class="option-body">
+        <div class="assess adv">
+          <p class="assess-label">Advantages</p>
+          <ul>
+            <li>Fastest access to standard LMS capabilities (courses, enrollment, discussions, gradebook), with vendor
+              support and SLAs.</li>
+            <li>Lowest custom-engineering effort; Onyx's roadmap stays focused on lesson creation and GLEAM.</li>
+            <li>Existing integration ecosystem (LTI, SIS, SSO) and a defined support model.</li>
+            <li>Clear separation of concerns; a change in one system has limited blast radius on the other.</li>
+          </ul>
+        </div>
+        <div class="assess dis">
+          <p class="assess-label">Disadvantages</p>
+          <ul>
+            <li>Two platforms operated indefinitely: two user bases, logins and admin surfaces, with duplicated
+              permissions and integrations.</li>
+            <li>Recurring subscription cost with no ownership of the platform.</li>
+            <li>Fragmented experience; teachers switch tools and curated resources are split across systems.</li>
+            <li>No single source of truth; user and resource data must be reconciled between systems.</li>
+            <li>Professional learning stays a separate destination, limiting contextual, in-workflow use.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="option">
+      <div class="option-head">
+        <span class="option-num">Option 2</span>
+        <h3>Integrate the LMS capabilities into Onyx</h3>
+      </div>
+      <p class="option-note">Campus's capabilities are built into Onyx and Campus is retired. No second LMS is adopted;
+        Onyx becomes the single platform for lesson creation, resources and professional learning.</p>
+      <div class="option-body">
+        <div class="assess adv">
+          <p class="assess-label">Advantages</p>
+          <ul>
+            <li>Single platform and a single source of truth for users, curated resources and platform data.</li>
+            <li>Platform ownership: after the build, recurring cost is maintenance and evolution rather than perpetual
+              licensing.</li>
+            <li>Reuses existing Onyx infrastructure, Sources, tags, mailing, the GLEAM methodology-injection path,
+              CDC/audit.</li>
+            <li>Supports contextual professional learning inside the lesson-creation workflow.</li>
+            <li>Full control over UX and alignment with UnboundEd's pedagogy.</li>
+          </ul>
+        </div>
+        <div class="assess dis">
+          <p class="assess-label">Disadvantages</p>
+          <ul>
+            <li>Highest upfront engineering investment and slowest time-to-value for standard LMS features.</li>
+            <li>Concentrates long-term maintenance and roadmap risk on UnboundEd's own team.</li>
+            <li>Competes with the core-product roadmap for engineering capacity.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="option">
+      <div class="option-head">
+        <span class="option-num">Option 3</span>
+        <h3>Integrate Onyx into Canvas (open source)</h3>
+      </div>
+      <p class="option-note">The open-source edition of Canvas LMS is self-hosted as the LMS layer, and Onyx is embedded
+        into it, via LTI or as a Canvas plugin, so users work inside Canvas with Onyx's AI and lesson tools available
+        in context.</p>
+      <div class="option-body">
+        <div class="assess adv">
+          <p class="assess-label">Advantages</p>
+          <ul>
+            <li>LMS capabilities without a per-seat commercial subscription; the source is owned and modifiable.</li>
+            <li>Canvas runs on the client's own infrastructure, keeping data and hosting under their control.</li>
+            <li>A single entry point for users (Canvas), with Onyx surfaced in context.</li>
+            <li>Avoids rebuilding commodity LMS features from scratch.</li>
+            <li>Standards-based integration through LTI 1.3 (Deep Linking, Names &amp; Roles, Assignment &amp; Grade
+              Services) and the REST/GraphQL API.</li>
+            <li>Onyx's AI and lesson creation extend an existing LMS rather than replacing it.</li>
+          </ul>
+        </div>
+        <div class="assess dis">
+          <p class="assess-label">Disadvantages</p>
+          <ul>
+            <li>Onyx must still be built and maintained as its own application, now plus an integration and embedding
+              layer.</li>
+            <li>Self-hosting Canvas (Rails, PostgreSQL, Redis, Elasticsearch, background jobs) adds ongoing DevOps
+              work, patching, upgrades, scaling, backups and monitoring, and security patching falls to UnboundEd.
+            </li>
+            <li>The open-source edition trails the hosted product on some features, such as Studio and mastery/outcomes,
+              with community rather than vendor support.</li>
+            <li>Embedding constrains advanced AI workflows (iframe, cookie and cross-origin limits) and caps the UX
+              inside
+              an embedded window.</li>
+            <li>Compliance (FERPA, WCAG 2.1 AA, SOC 2, COPPA where relevant) falls to UnboundEd rather than a hosted
+              vendor.</li>
+            <li>AGPLv3 covers Canvas and any modifications to it; it stays a non-issue while Canvas runs essentially
+              unmodified and Onyx integrates as a separate app over LTI/API, and becomes a consideration only if Canvas
+              itself is forked.</li>
+            <li>Two codebases and data models to reconcile.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CAPABILITY ANALYSIS ============ -->
+  <section id="analysis">
+    <div class="sec-head">
+      <p class="sec-kicker">02 - Capability Analysis</p>
+      <h2>How each capability could work in Onyx</h2>
+      <p class="lede">An overview of each capability: what it does today, how it could be implemented within Onyx, and
+        where an alternative approach may provide a better experience than a direct migration.</p>
+    </div>
+
+    <div class="feature">
+      <div class="feature-head"><span class="feature-num">01</span>
+        <h3>Resource Library</h3><span class="chip flow">Integrate</span>
+      </div>
+      <p>Campus's searchable repository of PDFs, articles, videos, podcasts, and links is one of its most frequently
+        used capabilities. This functionality aligns closely with Onyx's existing Sources module, which already supports
+        the same core metadata, including descriptions, authors, URLs, file types, uploaded files, tags, folders, and
+        file storage. Search, filtering, and tagging can leverage existing components such as OpenSearch and the tags
+        module. Most of the required infrastructure already exists. The primary work would involve extending the
+        supported resource types and improving the browsing and search experience.
+        <br><br>
+        The Sources module also provides context for lesson generation and the GLEAM Accelerator. As a result, resources
+        stored in the library could serve both as a searchable repository and as contextual input for AI-assisted lesson
+        creation.
+      </p>
+      <div class="examples">
+        <p class="exlabel">Examples</p>
+        <ul>
+          <li>“Your lesson focuses on ratios and proportions. Here are three curated resources that align with this
+            standard and may strengthen student discourse...”</li>
+          <li>“This lesson includes limited support for mathematical discourse. Consider these resources on classroom
+            discussion strategies and Mathematical Language Routines (MLRs).”</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="feature-head"><span class="feature-num">02</span>
+        <h3>Partner Resources</h3><span class="chip flow">Integrate as collections</span>
+      </div>
+      <p>The partner sections (such as Student Achievement Partners and other collaborators) could be implemented as
+        curated collections within the Resource Library, rather than as separate modules. Each resource could simply
+        include a partner attribute, allowing users to browse or filter content by organization while keeping everything
+        within a single search experience. For strategic partnerships, branded landing pages could be created using the
+        existing Sites builder. Most of the required infrastructure would be shared with the Resource Library,
+        minimizing additional development effort.</p>
+      <div class="examples">
+        <p class="exlabel">Examples</p>
+        <ul>
+          <li>“Based on this standard, the Coherence Map highlights the key prior learning students should have mastered
+            before beginning this lesson.”</li>
+          <li>“Your lesson targets Grade 6 Ratios and Proportional Relationships. Explore the Coherence Map to identify
+            prerequisite concepts and the standards that build on this lesson.”</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="feature-head"><span class="feature-num">03</span>
+        <h3>Dashboard</h3><span class="chip go">Build</span>
+      </div>
+      <p>Campus's homepage surfaces favorites and recently viewed content, allowing users to quickly resume their work.
+        In Onyx, this concept could evolve into a unified Pins & Recents experience spanning lessons, GLEAM
+        conversations, templates, resources, and other teacher artifacts. The feature could leverage a lightweight
+        polymorphic favorites model together with Onyx's existing CDC and audit events to provide quick access to
+        frequently used content and a history of each teacher's work over time.</p>
+      <div class="examples">
+        <p class="exlabel">Examples</p>
+        <ul>
+          <li>“Welcome back! Continue editing your Grade 4 lesson on fractions or reopen yesterday's GLEAM enhancement
+            session.”</li>
+          <li>“Recently viewed: Grade 6 Ratios lesson, Coherence Map for 6.RP.A.1, and the MLR resource you explored
+            yesterday.”</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="feature-head"><span class="feature-num">04</span>
+        <h3>Communities</h3><span class="chip warn">Reimagine</span>
+      </div>
+      <p>Campus's communities were designed as professional learning spaces where educators could share resources and
+        participate in discussions. However, available usage data suggests engagement has remained modest: teachers
+        rarely post or comment, while leadership-focused communities generate the most activity. Rebuilding a
+        traditional discussion forum would require encouraging behaviors that historical adoption has not consistently
+        supported.
+        <br><br>
+        An alternative is to preserve the purpose of a community (helping educators learn from one another) without
+        relying on active participation. Rather than surfacing conversations, Onyx could surface insights derived from
+        real platform usage, highlighting instructional patterns, successful practices, and resources commonly used by
+        similar teachers, schools, and districts.
+      </p>
+      <div class="examples">
+        <p class="exlabel">Examples</p>
+        <ul>
+          <li>“Teachers who improved classroom discourse in similar lessons also explored these GLEAM recommendations
+            and supporting resources.”</li>
+          <li>“Districts implementing this standard often supplement lessons with these instructional resources and
+            formative assessment strategies.”</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="feature-head"><span class="feature-num">05</span>
+        <h3>Learning / Courses</h3><span class="chip warn">Rebuild, leanly</span>
+      </div>
+      <p>Based on current usage, instructor-led courses are Campus's most-used capability. They are intentionally
+        lightweight rather than a full Learning Management System (LMS): a facilitator leads a session while
+        participants access shared materials, take notes, and complete follow-up activities. Most of this experience
+        aligns closely with capabilities already available in Onyx, including enrollment workflows, email reminders,
+        resource management, and lesson-related content.
+        <br><br>
+        A lightweight course module could bring these pieces together while continuing to rely on the existing video
+        conferencing platform for live instruction. Onyx would manage enrollment, reminders, course materials,
+        note-taking, and post-session surveys, preserving the overall experience without introducing the complexity of a
+        full LMS.
+      </p>
+      <div class="examples">
+        <p class="exlabel">Examples</p>
+        <ul>
+          <li>“Your session ‘Facilitating Math Discourse’ meets Thursday, here’s the pre-read, and a reminder is on its
+            way.”</li>
+          <li>“Your session notes are ready as three next steps tied to your lessons, e.g., ‘Try MLR3 in your
+            linear-equations lesson.’”</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ AI & PROFESSIONAL LEARNING ============ -->
+  <section id="ai">
+    <div class="sec-head">
+      <p class="sec-kicker">03 - AI & Professional Learning</p>
+      <h2>AI and professional learning: implications by option</h2>
+      <p class="lede">The three options differ in how AI-assisted professional learning could be delivered. Traditionally, professional learning has been something teachers access outside their daily workflow, requiring them to leave lesson planning to browse courses, resources, or discussion spaces. AI creates an opportunity to shift that model by surfacing guidance exactly when it is needed, during lesson creation and enhancement.
+        </p>
+    </div>
+
+    <p class="pull">Campus Unbounded asked teachers to <span class="hl">leave their work to learn</span>. Onyx can <span class="hl">bring the learning to the work</span>.</p><br>
+
+      <p class="lede">The capabilities below illustrate how AI could embed professional learning directly into the lesson-authoring experience by surfacing relevant resources, instructional strategies, and recommendations in context</p>
+    <div class="ideas">
+      <div class="idea flag">
+        <h4>Contextual recommendations in GLEAM</h4>
+        <p>When a GLEAM review identifies a gap, such as few Mathematical Language Routines or thin scaffolding, it
+          could
+          surface a resource tied to that practice and standard: "Your lesson emphasizes discussion but includes few
+          MLRs; this article may help."</p>
+        <span class="reuse">↻ reuses the methodology-injection path and Sources</span>
+      </div>
+      <div class="idea">
+        <h4>Community as collective intelligence</h4>
+        <p>Rather than a social feed, community could be a layer of insight drawn from what teachers do: the aggregated
+          signals described in the Communities section above, surfaced without anyone needing to post.</p>
+        <span class="reuse">↻ reuses CDC/audit signals and favorites</span>
+      </div>
+      <div class="idea">
+        <h4>An AI teaching coach</h4>
+        <p>Onyx's GLEAM chat could generalize into a persistent coach grounded in the GLEAM rubric and the resource
+          corpus, a place to ask "how do I facilitate productive struggle here?" and get a sourced answer in the flow of
+          work.</p>
+        <span class="reuse">↻ reuses the GLEAM conversation infrastructure</span>
+      </div>
+      <div class="idea">
+        <h4>Resource-aware lesson generation</h4>
+        <p>Because library and partner resources live in Sources, the lesson generator could draw on and cite them while
+          generating. The same content serves both browsing and creation, with no duplicate system to maintain.</p>
+        <span class="reuse">↻ reuses the Sources → generation context flow</span>
+      </div>
+      <div class="idea">
+        <h4>Personalized learning paths</h4>
+        <p>Instead of a generic course, the AI could assemble a short path of resources and activities aimed at the
+          growth areas a teacher's GLEAM history indicates.</p>
+        <span class="reuse">↻ reuses GLEAM history and the resource corpus</span>
+      </div>
+      <div class="idea">
+        <h4>AI-assisted curation</h4>
+        <p>New resources could be auto-tagged by grade, standard, subject and GLEAM practice on upload, reducing
+          maintenance effort and improving the recommendations that depend on them.</p>
+        <span class="reuse">↻ reuses the tags module</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ROADMAP & RECOMMENDATION ============ -->
+  <section id="roadmap">
+    <div class="sec-head">
+      <p class="sec-kicker">04 - Roadmap</p>
+      <h2>A practical order of work, if Onyx is chosen</h2>
+      <p class="lede">If UnboundEd chooses to extend Onyx (Option 2), the roadmap below illustrates one practical implementation sequence. Each phase delivers independent value while laying the foundation for the next, prioritizing the highest-impact and lowest-effort capabilities first.</p>
+    </div>
+
+    <div class="road">
+      <div class="phase">
+        <div class="q">Q1</div>
+        <div class="theme">Bring the resources in</div>
+        <ul>
+          <li>Resource Library as an extension of Sources</li>
+          <li>Partner collections</li>
+          <li>Dashboard (pins &amp; recents)</li>
+          <li>Resource-migration spike</li>
+        </ul>
+      </div>
+      <div class="phase">
+        <div class="q">Q2</div>
+        <div class="theme">Make resources contextual</div>
+        <ul>
+          <li>Recommendations in GLEAM (rules-based first)</li>
+          <li>AI-assisted tagging</li>
+          <li>Community collective-intelligence surfaces</li>
+        </ul>
+      </div>
+      <div class="phase">
+        <div class="q">Q3</div>
+        <div class="theme">Preserve courses, leanly</div>
+        <ul>
+          <li>Lightweight PD module (enrollment, reminders, materials, notes, survey)</li>
+          <li>AI note summaries</li>
+          <li>Leadership insight views</li>
+        </ul>
+      </div>
+      <div class="phase">
+        <div class="q">Q4</div>
+        <div class="theme">Deepen and consolidate</div>
+        <ul>
+          <li>AI teaching coach</li>
+          <li>Personalized learning paths</li>
+          <li>Plan Campus retirement and cutover to Onyx</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout">
+      <p class="ct">Comparison summary</p>
+      <p>Across all three approaches, the central trade-off is build versus buy. Adopting a commercial LMS delivers proven capabilities quickly while shifting maintenance to a vendor. It also commits UnboundEd to an ongoing subscription for a platform it does not own and to operating a second system alongside Onyx.<br><br> Building these capabilities within Onyx reverses those trade-offs. It provides ownership, consolidation, and a single source of truth, but requires a larger upfront investment and long-term responsibility for maintaining the platform. Self-hosting and integrating an open-source LMS sits between these approaches, replacing licensing costs with infrastructure, upgrade, and operational responsibilities while still requiring two systems to be maintained. <br><br> Ultimately, the decision depends less on individual features than on strategic priorities: engineering capacity, preferred investment model (subscription versus owned development), long-term control over the platform and data, and the value placed on a unified, pedagogy-aligned experience.</p>
+    </div>
+  </section>
+
+  <section id="time" style="border-bottom:none;">
+    <div class="sec-head">
+      <p class="sec-kicker">05 - Time and effort</p>
+      <h2>Sizing the work</h2>
+      <!-- <p class="lede">This assessment provides directional build-effort estimates for the Onyx path, enough to compare
+        scope, not a committed plan. The Canvas-based options trade most of this build effort for licensing,
+        configuration, integration and migration cost. This table does not capture those costs, so the options are not
+        directly comparable on build weeks alone.</p> -->
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Campus Unbounded capability</th>
+            <th>Equivalent in Onyx</th>
+            <th>Reusable components</th>
+            <th>Est. effort</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="feat">Resource Library</td>
+            <td>Extension of the Sources module, broadened resource types, browse &amp; search UX</td>
+            <td><code>sources</code>, <code>tags</code>, OpenSearch, SFTP file storage</td>
+            <td><span class="size">M · 4 wks</span></td>
+          </tr>
+          <tr>
+            <td class="feat">Partner Resources</td>
+            <td>Curated collections within the Resource Library</td>
+            <td>Resource Library, <code>sites</code> (optional branded pages)</td>
+            <td><span class="size">S · 2 wks</span></td>
+          </tr>
+          <tr>
+            <td class="feat">Dashboard <span style="color:var(--muted);font-weight:400;">(favorites, recently
+                viewed)</span></td>
+            <td>A generic "pins &amp; recents" layer across lessons, GLEAM, templates and resources</td>
+            <td>Polymorphic favorites table, CDC/audit stream</td>
+            <td><span class="size">S · 2 wks</span></td>
+          </tr>
+          <tr>
+            <td class="feat">Communities</td>
+            <td>AI-surfaced collective intelligence rather than a discussion forum</td>
+            <td>GLEAM conversation infra, CDC analytics, favorites</td>
+            <td><span class="size">M · 4 wks</span></td>
+          </tr>
+          <tr>
+            <td class="feat">Learning / Courses</td>
+            <td>A lightweight professional-development module built around live sessions</td>
+            <td><code>mailing</code>, <code>sources</code>, <code>sites</code></td>
+            <td><span class="size">M–L · 4 wks</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tnote">The implementation estimates are expressed as engineering weeks for one full-time software engineer. Actual calendar time would depend on team size, parallelization, and project priorities.</p>
+  </section>
+
+</main>
+
+<script>
+  // Scrollspy: highlight the nav link for whichever section is currently in view.
+  (function () {
+    var nav = document.querySelector('nav.toc');
+    if (!nav) return;
+
+    var items = Array.prototype.slice.call(nav.querySelectorAll('a[href^="#"]'))
+      .map(function (a) {
+        var el = document.getElementById(a.getAttribute('href').slice(1));
+        return el ? { a: a, el: el } : null;
+      })
+      .filter(Boolean);
+    if (!items.length) return;
+
+    var currentA = null;
+    function activate(a) {
+      if (a === currentA) return;
+      currentA = a;
+      items.forEach(function (it) {
+        var on = it.a === a;
+        it.a.classList.toggle('active', on);
+        if (on) it.a.setAttribute('aria-current', 'true');
+        else it.a.removeAttribute('aria-current');
+      });
+    }
+
+    function update() {
+      // Trigger line sits just below the sticky nav.
+      var line = (nav.offsetHeight || 0) + 24;
+      var atBottom = (window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 2);
+      var chosen = items[0].a;
+      if (atBottom) {
+        chosen = items[items.length - 1].a; // last section may be short, pin it at page bottom
+      } else {
+        for (var i = 0; i < items.length; i++) {
+          if (items[i].el.getBoundingClientRect().top - line <= 0) chosen = items[i].a;
+          else break;
+        }
+      }
+      activate(chosen);
+    }
+
+    var ticking = false;
+    function onScrollOrResize() {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () { update(); ticking = false; });
+    }
+    window.addEventListener('scroll', onScrollOrResize, { passive: true });
+    window.addEventListener('resize', onScrollOrResize);
+    update();
+  })();
+</script>
